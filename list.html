@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Users</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background: #f0f4f8; 
+            color: #3a3a3a; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        .card { 
+            background: #ffffff; 
+            border-radius: 16px; 
+            box-shadow: 0 8px 20px rgba(140, 150, 178, 0.15); 
+        }
+        h4 { color: #2c2c2c; font-weight: 700; }
+        .table { color: #3a3a3a; }
+        .table thead { background: #ede9fe; color: #5b21b6; font-weight: 700; }
+        .table tbody tr { background: #fafafa; transition: background 0.3s; }
+        .table tbody tr:hover { background: #ede9fe; }
+        .btn-danger { background: #ef4444; border-color: #ef4444; border-radius: 12px; font-weight: 600; }
+        .btn-danger:hover { background: #b91c1c; border-color: #b91c1c; }
+        .btn-secondary { background: #a78bfa; border-color: #a78bfa; color: white; border-radius: 12px; font-weight: 600; padding: 8px 24px; text-decoration: none; transition: 0.3s; margin-left: 10px; }
+        .btn-secondary:hover { background: #7c3aed; color: white; }
+    </style>
+</head>
+<body>
+<div class="container mt-5 mb-5">
+    <div class="card p-5">
+        <h4 class="text-center mb-4">Registered Users</h4>
+        <table class="table table-bordered rounded">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+        <div class="text-center mt-4">
+            <button class="btn btn-danger me-2" onclick="clearUsers()">Clear All Users</button>
+            <a href="registration.html" class="btn btn-secondary">Add New User</a>
+        </div>
+    </div>
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+let table = document.getElementById("tableBody");
+
+// Display users (without showing password)
+function displayUsers() {
+    table.innerHTML = "";
+    users.forEach((user, index) => {
+        let row = `
+            <tr>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td><button class="btn btn-danger btn-sm" onclick="removeUser(${index})">Remove</button></td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+// Remove a specific user
+function removeUser(index){
+    if(confirm("Are you sure you want to remove this user?")){
+        users.splice(index,1);
+        localStorage.setItem("users", JSON.stringify(users));
+        displayUsers();
+    }
+}
+
+// Clear all users
+function clearUsers(){
+    if(confirm("Are you sure you want to clear all users?")){
+        localStorage.removeItem("users");
+        users = [];
+        displayUsers();
+    }
+}
+
+// Initial load
+displayUsers();
+</script>
+</body>
+</html>
